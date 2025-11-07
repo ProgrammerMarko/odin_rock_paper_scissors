@@ -16,6 +16,7 @@ function playGame(numberOfRounds) {
     if (humanChoice === "wrong input") {
       outcomeMessage = "Wrong input!";
       descMessage = "Play again and write input correct!";
+      numberOfRounds++;
     }
 
     if (computerChoice === humanChoice) {
@@ -45,6 +46,8 @@ function playGame(numberOfRounds) {
       `${outcomeMessage} ${descMessage}\nYou: ${humanScore} | Computer: ${computerScore}`
     );
   }
+
+  console.log(`Final score:\nYou: ${humanScore} | Computer: ${computerScore}`);
 }
 
 // FUNCTIONS
