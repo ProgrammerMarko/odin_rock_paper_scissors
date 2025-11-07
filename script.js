@@ -23,9 +23,12 @@ function getComputerChoice() {
 
 function getHumanChoice() {
   let choice = prompt("Write your choice (rock, paper, scissors):");
+  choice = choice.toLowerCase();
 
   // check if input legit, otherwise return "wrong input"
   if (choice === "rock" || choice === "paper" || choice === "scissors")
     return choice;
   else return "wrong input";
 }
+
+function playRound() {}
