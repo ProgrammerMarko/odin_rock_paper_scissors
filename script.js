@@ -1,6 +1,51 @@
-// GLOBAL VARIABLES
-let computerScore = 0;
-let humanScore = 0;
+playGame(5);
+
+// MAIN FUNTION
+function playGame(numberOfRounds) {
+  let computerScore = 0;
+  let humanScore = 0;
+
+  for (i = 0; i < numberOfRounds; i++) {
+    playRound(getComputerChoice(), getHumanChoice());
+  }
+
+  function playRound(computerChoice, humanChoice) {
+    let outcomeMessage;
+    let descMessage;
+
+    if (humanChoice === "wrong input") {
+      outcomeMessage = "Wrong input!";
+      descMessage = "Play again and write input correct!";
+    }
+
+    if (computerChoice === humanChoice) {
+      outcomeMessage = "It is TIE!";
+      descMessage = "";
+      computerScore++;
+      humanScore++;
+    } else if (
+      (computerChoice === "rock" && humanChoice === "scissors") ||
+      (computerChoice === "paper" && humanChoice === "rock") ||
+      (computerChoice === "scissors" && humanChoice === "paper")
+    ) {
+      outcomeMessage = "You LOSE!";
+      descMessage = `${computerChoice} beats ${humanChoice}`;
+      computerScore++;
+    } else if (
+      (humanChoice === "rock" && computerChoice === "scissors") ||
+      (humanChoice === "paper" && computerChoice === "rock") ||
+      (humanChoice === "scissors" && computerChoice === "paper")
+    ) {
+      outcomeMessage = "You WIN!";
+      descMessage = `${humanChoice} beats ${computerChoice}`;
+      humanScore++;
+    }
+
+    console.log(
+      `${outcomeMessage} ${descMessage}\nYou: ${humanScore} | Computer: ${computerScore}`
+    );
+  }
+}
 
 // FUNCTIONS
 function getComputerChoice() {
@@ -29,41 +74,4 @@ function getHumanChoice() {
   if (choice === "rock" || choice === "paper" || choice === "scissors")
     return choice;
   else return "wrong input";
-}
-
-function playRound(computerChoice, humanChoice) {
-  let outcomeMessage;
-  let descMessage;
-
-  if (humanChoice === "wrong input") {
-    outcomeMessage = "Wrong input!";
-    descMessage = "Play again and write input correct!";
-  }
-
-  if (computerChoice === humanChoice) {
-    outcomeMessage = "It is TIE!";
-    descMessage = "";
-    computerScore++;
-    humanScore++;
-  } else if (
-    (computerChoice === "rock" && humanChoice === "scissors") ||
-    (computerChoice === "paper" && humanChoice === "rock") ||
-    (computerChoice === "scissors" && humanChoice === "paper")
-  ) {
-    outcomeMessage = "You LOSE!";
-    descMessage = `${computerChoice} beats ${humanChoice}`;
-    computerScore++;
-  } else if (
-    (humanChoice === "rock" && computerChoice === "scissors") ||
-    (humanChoice === "paper" && computerChoice === "rock") ||
-    (humanChoice === "scissors" && computerChoice === "paper")
-  ) {
-    outcomeMessage = "You WIN!";
-    descMessage = `${humanChoice} beats ${computerChoice}`;
-    humanScore++;
-  }
-
-  console.log(
-    `${outcomeMessage} ${descMessage}\nYou: ${humanScore} | Computer: ${computerScore}`
-  );
 }
