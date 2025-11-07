@@ -1,3 +1,7 @@
+// GLOBAL VARIABLES
+let computerScore = 0;
+let humanScore = 0;
+
 // FUNCTIONS
 function getComputerChoice() {
   let choice = Math.random(); // choice = [0.0, 1.0]
