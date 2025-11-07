@@ -31,4 +31,39 @@ function getHumanChoice() {
   else return "wrong input";
 }
 
-function playRound() {}
+function playRound(computerChoice, humanChoice) {
+  let outcomeMessage;
+  let descMessage;
+
+  if (humanChoice === "wrong input") {
+    outcomeMessage = "Wrong input!";
+    descMessage = "Play again and write input correct!";
+  }
+
+  if (computerChoice === humanChoice) {
+    outcomeMessage = "It is TIE!";
+    descMessage = "";
+    computerScore++;
+    humanScore++;
+  } else if (
+    (computerChoice === "rock" && humanChoice === "scissors") ||
+    (computerChoice === "paper" && humanChoice === "rock") ||
+    (computerChoice === "scissors" && humanChoice === "paper")
+  ) {
+    outcomeMessage = "You LOSE!";
+    descMessage = `${computerChoice} beats ${humanChoice}`;
+    computerScore++;
+  } else if (
+    (humanChoice === "rock" && computerChoice === "scissors") ||
+    (humanChoice === "paper" && computerChoice === "rock") ||
+    (humanChoice === "scissors" && computerChoice === "paper")
+  ) {
+    outcomeMessage = "You WIN!";
+    descMessage = `${humanChoice} beats ${computerChoice}`;
+    humanScore++;
+  }
+
+  console.log(
+    `${outcomeMessage} ${descMessage}\nYou: ${humanScore} | Computer: ${computerScore}`
+  );
+}
