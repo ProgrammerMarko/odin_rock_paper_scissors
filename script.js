@@ -3,5 +3,25 @@ function getComputerChoice() {
   let choice = Math.random(); // choice = [0.0, 1.0]
   choice = choice * 3; // choice = [0.0, 3.0]
   choice = Math.ceil(choice); // choice = [1, 3];
-  return choice;
+
+  // map number to string and returns it
+  switch (choice) {
+    case 1:
+      return "rock";
+    case 2:
+      return "paper";
+    case 3:
+      return "scissors";
+    default:
+      return -1;
+  }
+}
+
+function getHumanChoice() {
+  let choice = prompt("Write your choice (rock, paper, scissors):");
+
+  // check if input legit, otherwise return "wrong input"
+  if (choice === "rock" || choice === "paper" || choice === "scissors")
+    return choice;
+  else return "wrong input";
 }
