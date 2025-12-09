@@ -1,4 +1,4 @@
-playGame(5);
+//playGame(5);
 
 // MAIN FUNTION
 function playGame(numberOfRounds) {
